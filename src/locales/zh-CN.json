@@ -1,0 +1,11 @@
+{
+  "tabs": {
+    "basic": "基础",
+    "interaction": "交互"
+  },
+  "labels": {
+    "speed": "速度",
+    "brightness": "亮度",
+    "interactive": "鼠标响应"
+  }
+}

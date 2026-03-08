@@ -1,0 +1,11 @@
+{
+  "tabs": {
+    "basic": "Basic",
+    "interaction": "Interaction"
+  },
+  "labels": {
+    "speed": "Speed",
+    "brightness": "Brightness",
+    "interactive": "Mouse React"
+  }
+}

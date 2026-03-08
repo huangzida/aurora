@@ -1,42 +1,43 @@
-# @bg-effects/fireworks
+# @bg-effects/aurora
 
 [English](./README.md) | [简体中文](./README_CN.md)
 
-基于 OGL 和 Vue 构建的高性能烟花背景特效。
+带有交互式发光和着色器驱动动画的极光背景特效 V2。
 
-[在线演示](https://huangzida.github.io/fireworks/)
+[在线演示](https://huangzida.github.io/aurora/)
 
 ---
 
 ### 特性
 
-- 🚀 **高性能**: 基于 OGL (轻量级 WebGL 库) 构建，运行流畅。
-- 🎨 **高度可定制**: 提供多种形状（心形、星形、蝴蝶等）、发射模式和颜色选项。
-- 🛠️ **调试模式**: 内置可视化调试面板，方便实时调整效果。
-- 📦 **开箱即用**: 作为 Vue 组件，简单配置即可使用。
+- 🌌 **流畅流动**: 带有星空背景的极光流动效果。
+- ⚡ **高性能**: 基于 WebGL 的渲染，自动处理窗口大小调整。
+- 🎨 **可配置**: 可调节速度、亮度和颜色。
+- 🖱️ **交互式**: 可选的鼠标交互效果。
+- 🛠️ **调试模式**: 内置可视化调试面板，方便实时调整。
 
 ### 安装
 
 ```bash
-pnpm add @bg-effects/fireworks ogl
+pnpm add @bg-effects/aurora ogl
 ```
 
-> **注意**: `ogl` 是 peer dependency，需要手动安装。
+> **注意**: `ogl` 是一个对等依赖（peer dependency），需要手动安装。
 
-### 使用
+### 使用方法
 
 ```vue
-<script setup>
-import { Fireworks } from '@bg-effects/fireworks'
-import '@bg-effects/fireworks/dist/index.css'
+<script setup lang="ts">
+import { Aurora } from '@bg-effects/aurora'
+// 样式由 vite-plugin-css-injected-by-js 自动注入
 </script>
 
 <template>
   <div style="width: 100vw; height: 100vh; background: #000;">
-    <Fireworks 
-      :firework-count="50"
-      shape="heart"
-      color-mode="multi"
+    <Aurora
+      :speed="1.2"
+      :brightness="2.0"
+      :interactive="true"
     />
   </div>
 </template>
@@ -44,23 +45,15 @@ import '@bg-effects/fireworks/dist/index.css'
 
 ### 属性 (Props)
 
-| 属性名 | 类型 | 默认值 | 说明 |
+| 属性名 | 类型 | 默认值 | 描述 |
 | :--- | :--- | :--- | :--- |
-| `firework-count` | `number` | `30` | 烟花数量 |
 | `speed` | `number` | `1.0` | 动画速度 |
-| `size` | `number` | `2.0` | 烟花粒子大小 |
-| `shape` | `string` | `'normal'` | 烟花形状（见下文） |
-| `launch-mode` | `string` | `'random'` | 发射模式（见下文） |
-| `color-mode` | `string` | `'multi'` | 颜色模式 (`'single'` 或 `'multi'`) |
-| `color` | `string` | `'#ff0000'` | 当颜色模式为 `'single'` 时的颜色 |
-| `debug` | `boolean` | `false` | 是否开启调试面板 |
-| `lang` | `'zh-CN' \| 'en'` | `'zh-CN'` | 界面语言 |
-
-#### 支持的形状 (`shape`)
-`normal`, `circular`, `heart`, `star`, `butterfly`, `spiral`, `ring`, `doubleRing`, `atom`, `trefoil`, `clover`, `cross`, `saturn`, `hexagram`, `astroid`, `gear`, `fermat`, `folium`, `random`
-
-#### 发射模式 (`launchMode`)
-`random`, `burst`, `wave`, `tide`, `simultaneous`, `pendulum`
+| `brightness` | `number` | `1.8` | 亮度强度 |
+| `interactive` | `boolean` | `true` | 启用鼠标交互 |
+| `color1` | `string` | `'#7aa2f7'` | 主极光颜色 |
+| `color2` | `string` | `'#bb9af7'` | 次极光颜色 |
+| `debug` | `boolean` | `false` | 启用调试面板 |
+| `lang` | `'zh-CN' \| 'en'` | `'zh-CN'` | UI 语言 |
 
 ### 本地开发
 
@@ -68,10 +61,13 @@ import '@bg-effects/fireworks/dist/index.css'
 # 安装依赖
 pnpm install
 
-# 启动开发环境
+# 启动开发服务器
 pnpm dev
+
+# 构建库
+pnpm build
 ```
 
-### 许可
+### 许可证
 
 MIT
