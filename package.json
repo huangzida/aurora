@@ -1,6 +1,6 @@
 {
   "name": "@bg-effects/aurora",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "packageManager": "pnpm@10.25.0",
   "description": "Aurora V2 background effect - A high-performance aurora background effect built with OGL and Vue.",
