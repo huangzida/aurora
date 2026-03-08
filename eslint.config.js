@@ -2,6 +2,7 @@
 import js from '@eslint/js'
 import ts from 'typescript-eslint'
 import vue from 'eslint-plugin-vue'
+import globals from 'globals'
 
 export default [
   js.configs.recommended,
@@ -15,6 +16,10 @@ export default [
         extraFileExtensions: ['.vue'],
         sourceType: 'module',
       },
+      globals: {
+        ...globals.browser,
+        ...globals.es2021
+      }
     },
     rules: {
       'vue/multi-word-component-names': 'off',
@@ -29,6 +34,18 @@ export default [
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
     },
+  },
+  {
+    files: ['scripts/**/*.cjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node
+      }
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+      'no-undef': 'off'
+    }
   },
   {
     ignores: ['dist', 'node_modules', 'CHANGELOG.md'],

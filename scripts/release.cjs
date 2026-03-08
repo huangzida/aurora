@@ -20,7 +20,7 @@ async function release(plop) {
       .replace('git@github.com:', 'https://github.com/')
       .replace('.git', '')
   })
-  let allowRelease = false
+  let allowRelease
   if (!urls.includes(repository.url)) {
     allowRelease = await logger.prompt(`是否发布到 ${gray(repository.url)}`, {
       type: 'confirm',
